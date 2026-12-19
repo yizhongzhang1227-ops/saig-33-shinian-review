@@ -1,0 +1,12 @@
+拾年 1.4.0 ｜ 第 33 题独立公开快照
+Git 4bc0a47d4fa023e686bae9349b46c2718bac7ca5
+https://github.com/yizhongzhang1227-ops/saig-33-shinian-review/tree/4bc0a47d4fa023e686bae9349b46c2718bac7ca5
+
+下载后解压。在项目根目录运行 python3 -B server.py --open 或在 macOS 双击「启动拾年.command」。Python 3.9 以上。
+桌面端口 18833，手机端口 18843。同网手机按电脑显示的地址配对。请用虚构信件体验。
+桌面端运行后在信箱核对页查看保存前后的匿名计数。公开评审页只包含样例及本题资料。
+
+
+网页版运行边界
+https://yizhongzhang1227-ops.github.io/saig-33-shinian-review/app/
+网页版由 1.4.0 双端版适配。追问使用浏览器内 Shinian Topic NB 1.0 和本机提示，停用联网模型。封存后仅保存密文到本浏览器 IndexedDB，不将信件送入公开仓库。手机扫码打开独立写信台，不共享本机信箱。离线 HTML 可带到别的设备。完整 Python 双端版可选联网助手，以独立配对会话共享 SQLite 信箱。网页源代码见 https://github.com/yizhongzhang1227-ops/saig-33-shinian-review/tree/gh-pages/app 。
