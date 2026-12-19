@@ -1,0 +1,82 @@
+nav{gap:22px}#coach,.inspireBtn{border:1px solid color-mix(in srgb,var(--accent),transparent 70%);border-radius:30px;color:var(--accent);background:color-mix(in srgb,var(--accent) 6%,transparent);font-size:14px;padding:8px 14px;font-weight:600}
+#coach:not(:disabled):hover,.inspireBtn:hover{background:var(--soft);color:var(--fg)}#phone.connected{color:var(--accent)}
+#connect .close,#assistant .close{font-size:24px}#connect img{width:148px;height:148px;border:1px solid var(--line);border-radius:10px}
+#pairCode{display:block;font:600 37px/1.6 var(--mono);letter-spacing:.09em}
+.scanBox,.urlLine{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.scanBox{justify-content:flex-start;gap:28px;padding:18px 0}
+.urlLine{padding:0 13px;margin-bottom:15px;border-radius:9px;background:var(--soft)}
+.urlLine button{min-width:70px}.urlLine code{line-height:1.35}
+.pairLabel{display:block;font-size:14px;margin:20px 0 15px}
+#pairNumber{font-size:27px;letter-spacing:6px;text-align:center;font-family:var(--mono);margin-top:5px}
+#pairStatus{color:var(--accent)}#pairStatus:empty{display:none}
+.pairNote{margin-top:16px}#pairSubmit{margin-bottom:8px}
+#connect .notice{font-size:13px}#connect .main{min-height:43px}
+.wordline .inspireBtn{padding:4px 11px;font-size:13px}
+#theme{height:25px}
+@media(max-width:1060px){.brand span{display:none}nav{gap:14px}}
+@media(max-width:820px){
+ header .bar{display:grid;grid-template-columns:auto 1fr;grid-template-rows:46px 45px;height:auto;gap:3px 12px;padding:8px 0}
+ header nav{display:contents}.brand{grid-row:1;grid-column:1;justify-self:start}.appearance{grid-row:1;grid-column:2;justify-self:end;font-size:13px!important}
+ header .appearance span{display:inline!important}header .appearance select{font-size:13px;width:auto;min-width:77px}
+ header .appearance span svg{display:inline}#get,#phone,#coach{font-size:13px;min-height:36px;gap:6px}
+ header .bar{grid-template-columns:1.2fr 1fr 1fr;column-gap:6px}
+ .brand{grid-column:1 / 2}.appearance{grid-column:2 / 4;padding:3px 12px}
+ .scanBox{gap:17px}#pairCode{font-size:27px}#connect img{width:118px;height:118px}
+ .urlLine code{font-size:12px}.bar .brand img{width:31px}
+ main{padding-top:17px;gap:17px}.actions{gap:9px}
+}
+@media(max-width:420px){.scanBox{gap:11px}#connect img{width:103px;height:103px}.scanBox .tag{font-size:11px}
+ .wordline{gap:4px}.wordline .inspireBtn{padding-inline:7px}.wordline button,.wordline .inspireBtn{font-size:12px}
+ #pairCode{font-size:24px}.wordline #count{font-size:11px}}
+@media(max-width:349px){#coach svg,#get svg,#phone svg,.wordline button svg{display:none}#pairCode{font-size:20px}.scanBox{flex-wrap:wrap}}
+#assistant{width:min(568px,94vw);max-height:91svh}#assistant .inner{padding:23px 29px 26px}
+.aiModel{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:7px;margin:5px 0 17px}
+.indicator{width:8px;height:8px;border-radius:50%;background:#369576}.indicator.off{background:var(--muted)}
+.aiModes{background:var(--soft);border-radius:12px;padding:4px;display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.aiModes button{font-size:14px;padding:10px 0;border-radius:9px}
+.aiModes [aria-pressed=true]{color:var(--fg);background:var(--field);font-weight:600;box-shadow:0 1px 3px #18342d22}
+#aiHint{min-height:29px;font-size:14px}
+.askLabel{margin:13px 0 8px;font-size:14px;font-weight:500}
+#aiInput{padding:12px 15px;min-height:90px;font-size:16px}
+#assistant .wordline{margin-top:3px}#assistant .wordline button{font-size:13px;text-decoration:underline;text-underline-offset:4px}
+#assistant .aiPrivacy{font-size:13px;line-height:1.7;margin:8px 0 16px;color:var(--muted)}
+.aiResult{padding:15px 17px;background:var(--soft);border-radius:12px;font-size:14px;margin-top:15px}
+#aiAnswer{font-size:16px;white-space:pre-wrap;color:var(--fg);line-height:1.72;overflow-wrap:anywhere}
+#aiOptions:empty{display:none}
+#aiOptions button{font-size:13px;padding:8px 13px;min-height:37px}
+#assistant .close{font-size:24px}
+@media(max-width:500px){#assistant .inner{padding:18px}#assistant .aiModes button{font-size:13px}#assistant .aiModel{font-size:12px}#aiOptions{gap:8px}.askLabel{gap:6px}}
+@media(max-width:360px){#assistant .inner{padding:14px}#assistant .aiModes button{font-size:12px}.askLabel{flex-wrap:wrap}}
+
+/* The active control remains readable. Only the status text is live. */
+.editor .main[aria-busy=true]{opacity:1;cursor:progress;gap:9px}
+.editor .main[aria-busy=true]::before{content:"";width:13px;height:13px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent}
+@keyframes waitSpin{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:no-preference){.editor .main[aria-busy=true]::before{animation:waitSpin .9s linear infinite}}
+.waitNote:not(.slow){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.waitNote.slow{display:flex;gap:5px 14px;flex-wrap:wrap;justify-content:flex-end;color:var(--fg);font-size:14px;margin-top:12px;scroll-margin-bottom:18px}
+#waitTime{font-variant-numeric:tabular-nums;font-weight:600}
+@media(max-width:820px){
+ body[data-view=seal] #excerpt{max-height:none;overflow:visible}
+ body[data-view=seal] .paper,body[data-view=seal] .display:before{transform:none;transition:none}
+}
+.tripRibbon{width:100%;margin:22px 0 0;display:grid;grid-template-columns:auto 1fr auto;gap:15px;text-align:left;background:var(--soft);border:1px solid var(--line);color:var(--fg);padding:0 15px 0 0;overflow:hidden;border-radius:9px;min-height:67px}
+.tripRibbon .ferryBlock{display:grid;place-items:center;align-self:stretch;min-width:63px;border-right:1px dashed var(--muted);color:var(--accent)}
+.tripRibbon b{font:700 18px var(--serif)}
+.tripRibbon .tripCopy{display:flex;gap:3px;flex-direction:column;min-width:0;padding:10px 0}
+.tripRibbon .tripCopy small{font:13px/1.5 system-ui;overflow-wrap:anywhere;color:var(--muted);text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.tripGo{color:var(--accent);font-size:14px;white-space:nowrap;font-weight:600}
+.tripRibbon:hover{box-shadow:0 5px 12px #21452012}
+.tripRibbon svg{transition:transform .3s}.tripRibbon:hover svg{transform:translateX(4px)}
+.ticketInfo{background:var(--soft);padding:13px 17px;margin:16px 0;border:1px dashed var(--line);border-radius:9px;overflow-wrap:anywhere}
+.ticketInfo b{font-size:14px;color:var(--accent)}.ticketInfo p{font-size:14px;white-space:pre-wrap;line-height:1.65;margin:3px 0}
+@media(max-width:1030px){.tripRibbon{gap:11px;padding-right:10px}.tripRibbon .ferryBlock{min-width:49px}.tripRibbon .tripCopy small{font-size:12px}.tripRibbon b{font-size:17px}.tripRibbon svg{width:30px}.tripGo{font-size:13px}}
+@media(max-width:540px){.tripRibbon{gap:8px;margin-top:16px}.tripRibbon .tripCopy small{white-space:normal}.tripRibbon .ferryBlock{min-width:42px}.tripGo{font-size:12px}}
+#assistant .nudge{margin:12px 0 8px;padding:11px 15px;background:var(--soft);border-left:3px solid var(--accent);border-radius:4px 10px 10px 4px}
+.nudge .row strong{color:var(--muted);font-size:12px;font-weight:500}
+#assistant #hintLine{font:600 18px/1.6 var(--serif);color:var(--fg);margin:6px 0}
+.nudge button{min-height:26px;color:var(--accent);font-size:13px;font-weight:550}
+#assistant .aiModel{margin-bottom:10px}#assistant .aiModes button{min-height:38px;padding-block:7px}
+#assistant #aiHint{min-height:auto;margin:12px 0 0}#assistant .askLabel{margin:9px 0 4px}
+#assistant #aiInput{min-height:70px;height:84px}
+@media(max-width:550px){#assistant .inner{padding:16px}#assistant .nudge{padding:8px 12px}#assistant #hintLine{font-size:16px}#assistant .aiPrivacy{font-size:12px;line-height:1.5;margin-block:7px 12px}#assistant .aiModes button{font-size:12px}}
