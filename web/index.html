@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer"><title>拾年 · 写给十年后的自己</title>
+<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/links.css"><link rel="stylesheet" href="/studio.css">
+<script src="/qr.js" defer></script><script type="module" src="/app.mjs"></script>
+</head>
+<body class="studio" data-scene="river">
+<a class="skip" href="#editor">前往写信区</a>
+<header class="mast"><div class="bar">
+ <div class="brand"><img src="/mark.svg" width="43" height="43" alt=""><b>拾年</b><span>Mark印 · 时间胶囊</span></div>
+ <nav class="nav" aria-label="主要功能">
+  <button id="home" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 6l4 4M4 20l5-1L21 7l-4-4L5 15zM4 22h16"/></svg>写信</button>
+  <button id="boatPreview" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v4a3 3 0 0 0 0 6v4H3v-4a3 3 0 0 0 0-6zM14 5v2m0 4v2m0 4v2"/></svg>十年往返票</button>
+  <button id="get" type="button">凭码取信</button>
+  <button id="coach" type="button">大模型助手</button>
+ </nav>
+ <div class="toolsRight">
+  <button id="phone" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 5h4M10 19h4"/></svg><span id="phonespan">手机连接</span></button>
+  <label class="appearance"><span>外观</span><select aria-label="外观" id="theme"><option value="native">原生风格</option><option value="system">跟随系统</option><option value="light">浅色（白）</option><option value="dark">深色（黑）</option></select></label>
+ </div>
+</div></header>
+<main class="workspace">
+ <section class="display" aria-label="纪念卡与信纸">
+  <div class="folio" id="folio">
+   <div class="album" id="album">
+    <button type="button" class="face" id="flipCard" aria-label="翻面预览信件">
+     <img id="landscape" src="/river.jpg" alt="江城落日" fetchpriority="high">
+     <span class="shine"></span>
+     <span class="coverTop"><span class="collection">武汉 · 记忆卡</span><span class="flipBadge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13a8 8 0 0 1 14-6l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 6l-2-2m0 5v-5h5"/></svg>翻面看信</span></span>
+     <span class="inscription"><span class="serial" id="series"></span><strong id="artName"></strong><span class="stampFront" id="stampFront" aria-hidden="true"></span>
+     <span class="routeLine"><time id="from"></time><span class="crossLine" id="vessel"></span><time id="future"></time></span></span>
+    </button>
+    <div class="paper" id="paper">
+     <div class="art"><img class="river" src="/river.jpg" alt="武汉长江大桥下的一艘渡轮" id="picture"></div>
+     <div class="paperBottom">
+      <div class="journey"><span class="year"></span><i></i><span class="year"></span></div>
+      <div id="postmark" aria-hidden="true"></div><h2 id="recipient"></h2>
+      <div class="excerpt" id="excerpt" tabindex="0" aria-label="信件原文"></div><div class="signature" id="signature"></div>
+      <div class="paperFoot"><span id="legend"></span><span id="edition"></span></div>
+     </div>
+     <button id="unflip" type="button">↻　返回封面</button>
+    </div>
+   </div>
+  </div>
+  <div class="caption" id="caption"></div>
+ </section>
+ <section class="editor" id="editor" aria-label="时间胶囊" tabindex="-1"></section>
+</main>
+<footer class="bottom"><div class="foot"><span id="privacy"></span><button id="about">如何保管这封信？</button><button id="tech">模型与运行状态</button><a id="inspector" href="/inspection.html" target="_blank" rel="noopener noreferrer" hidden>信箱核对 ↗</a></div></footer>
+<dialog id="assistant" aria-labelledby="assistantTitle"><div class="inner"></div></dialog>
+<dialog id="connect" aria-labelledby="connectName"><div class="inner"></div></dialog>
+<dialog id="modal" aria-labelledby="dialogTitle"><div class="inner"></div></dialog>
+<div role="status" aria-live="polite" id="toast"></div>
+<noscript>请在支持 JavaScript 的浏览器中打开拾年。</noscript>
+</body></html>

@@ -1,0 +1,53 @@
+<!doctype html><html lang="zh-CN"><head>
+ <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>拾年 · 信箱核对</title><link rel="icon" href="mark.svg">
+ <link rel="stylesheet" href="style.css">
+ <script type="module" src="inspection.mjs"></script>
+<style>
+body{padding:0 22px 18px;display:block}main{width:min(1090px,100%);margin:0 auto;display:block;padding:0}
+.bar{height:79px;width:100%}.bar .brand{display:flex;align-items:center}
+.bar span{display:inline-block;color:var(--muted)}
+.headline{display:flex;align-items:center;justify-content:space-between;margin:24px 0 23px;gap:12px}
+h1{margin:0;font-size:36px;line-height:1.4}h2{font-size:21px;margin:0 0 13px}
+.headline p{margin:7px 0 0}.muted{font-size:14px}#notice{margin:0;min-height:20px;font-size:13px}
+.flag{color:var(--accent);font-size:13px;letter-spacing:.16em;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.cards article,.storage,.model{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:20px 24px;min-width:0}
+.cards article h2{font:600 16px system-ui;margin:0}
+.cards b{display:block;font:500 48px/1.45 Georgia;color:var(--fg);font-variant-numeric:tabular-nums}
+.cards article:first-child{background:#134b45;color:#fcf6e3;border-color:#134b45}
+.cards article:first-child b{color:#fcf6e3}.cards article:first-child .muted{color:#bed2c8}
+.secondary{display:grid;grid-template-columns:1.26fr 1fr;margin-top:17px;gap:15px}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin:15px 0}
+.pill{padding:8px 12px;background:var(--soft);border-radius:9px;display:flex;flex-direction:column;font-size:13px}
+.pill b{font:600 16px var(--mono);margin-bottom:4px}.cut{border-top:1px solid var(--line);margin:15px 0 9px}
+.info{font-size:14px;margin:5px 0}.info strong{font:600 18px Georgia}.model code{font-size:13px;color:var(--muted)}
+#storageCheck{font-weight:600}section small{color:var(--muted)}
+.foot{width:100%;border:0;padding:15px 0 0;display:flex;gap:13px;flex-wrap:wrap;font:13px/1.7 system-ui}
+.foot code{font-size:12px}#range{color:var(--muted)}.bar .appearance select{min-width:80px}
+@media(max-width:760px){.bar{display:flex;flex-wrap:wrap;gap:12px;height:auto;padding:16px 0}.bar .brand span{display:none}body{padding:0 16px}h1{font-size:28px}.cards,.secondary{grid-template-columns:1fr}.headline{flex-wrap:wrap}.cards article,.storage,.model{padding:16px}.cards b{font-size:36px}}
+html[data-theme=native]{--bg:#1b1917;--fg:#f8eedf;--paper:#292523;--line:#ffffff20;--accent:#e8c99c;--btn:#ebcd9e;--soft:#3c322b;--muted:#c9bdac;--glow:#302821;color-scheme:dark}
+html[data-theme=native] .cards article:first-child{background:linear-gradient(122deg,#f3d4a6,#dcb68b);border-color:#f8ddb0;color:#392619}
+html[data-theme=native] .cards article:first-child b,html[data-theme=native] .cards article:first-child .muted{color:#392619}
+html[data-theme=native] #refresh{color:#261909}
+html[data-theme=native] #refresh:hover{background:#f9ddb4}
+.pill{border:1px solid var(--line)}#model{overflow-wrap:anywhere}
+</style></head>
+<body><main><header><div class="bar"><div class="brand"><img src="mark.svg" width="39" alt=""><b>拾年</b><span>信箱核对</span></div>
+<label class="appearance">外观 <select aria-label="外观" id="appearance"><option value="native">原生风格</option><option value="system">跟随系统</option><option value="light">浅色（白）</option><option value="dark">深色（黑）</option></select></label></div></header>
+<div class="headline"><div><div class="flag">仅电脑端　/　只读</div><h1>确认封存，才会多一封信。</h1><p class="muted">在写信页完成封存，再回来点「重新核对」。这里看不到信文、照片和口令。</p></div><button class="main" id="refresh">重新核对 ↻</button></div>
+<div class="cards">
+ <article><h2>信箱里的密文</h2><b id="rows">—</b><div class="muted" id="change">等待读取本机数据库</div></article>
+ <article><h2>本次启动后封存</h2><b id="writes">—</b><div class="muted">仅计成功写入的信件</div></article>
+ <article><h2>本次启动后取件</h2><b id="reads">—</b><div class="muted">取回密文，不代表已解密</div></article>
+</div>
+<div class="secondary">
+ <section class="storage"><h2>本机信箱保存了什么</h2><p class="muted">实时读取 SQLite 信件表。下方只列字段名，不展示字段值。</p>
+ <div id="fields" class="pills"></div><p id="storageCheck"></p><p class="muted">只检查信封字段和长度，不读取口令，不尝试解密。</p></section>
+ <section class="model"><h2>联网助手是否被使用</h2><code id="model">—</code>
+ <p class="info">有效回复　<strong id="answered">—</strong>　　 未采用回复　<strong id="unanswered">—</strong></p>
+ <div class="cut"></div><p class="muted">只统计本次启动后助手的处理结果，不记录问题及回答。本地提示和加密留存不调用联网模型。</p>
+ </section>
+</div>
+<footer class="foot"><span id="notice" role="status">正在读取…</span><code>GET /api/inspection</code><span id="range"></span></footer>
+</main></body></html>
